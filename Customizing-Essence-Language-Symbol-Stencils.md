@@ -3,8 +3,8 @@ Look at the file OpenGraph.js
 
 inside the javascript, there are constructors for each symbols and you can find the logics for drawing graphics:
 
-`
-OG.shape.essencia.Alpha.prototype.createShape = function () {
+
+    OG.shape.essencia.Alpha.prototype.createShape = function () {
 	var geom1, geomCollection = [];
 	
 	if (this.geom) {
@@ -26,6 +26,4 @@ OG.shape.essencia.Alpha.prototype.createShape = function () {
 	});
 
 	return this.geom;
-};
-
-`
+    };

@@ -3,12 +3,7 @@ Look at the file OpenGraph.js
 
 inside the javascript, there are constructors for each symbols and you can find the logics for drawing graphics:
 
-`/**
- * 드로잉할 Shape 을 생성하여 반환한다.
- *
- * @return {OG.geometry.Geometry} Shape 정보
- * @override
- */
+`
 OG.shape.essencia.Alpha.prototype.createShape = function () {
 	var geom1, geomCollection = [];
 	
@@ -32,4 +27,5 @@ OG.shape.essencia.Alpha.prototype.createShape = function () {
 
 	return this.geom;
 };
+
 `

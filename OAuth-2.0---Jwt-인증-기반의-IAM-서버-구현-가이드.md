@@ -1,6 +1,57 @@
 # OAuth 2.0   Jwt 인증 기반의 IAM 서버 구현 가이드
 
+금번 FORCS 과제에서 통합인증센터(IAM)가 처리해야할 사항은, 크게 두가지로 맥락을 잡을 수 있다.
+
+1. 통합인증기능
+2. 리소스 접근 제어
+
+각각의 어플리케이션에 대한 Single-sign-on 이 되어야 하며, 각 어플리케이션은 통합인증센터를 통해 리소스 접근에 대한 질의를 요구하게 된다.
+
+신상진 책임과 통화를 하며 정리를 해 본 결과 정확하게는 Single-sign-on 중에서 통합인증 기능을 원한다는 것을 알 수 있었다.
+
+어플리케이션 A 의 로그아웃,로그인 상태에 따라 어플리케이션 B,C 가 IAM 으로부터 별도의 POST 리퀘스트를 받아 로그인,아웃 처리를 할 필요는 없으며, 각 어플리케이션은 자원의 이용시마다(DB, 리소스) 통합인증센터로부터 토큰이 유효한지 질의에 대해 응답만 해 줄 수 있으면 된다.
+
+따라서, 전체적인 아키텍쳐는 OpenSSO 가 제공하는 Application Integrating 시나리오 중에서 User Authentication in Applications With Identity Services 를 따른다고 할 수 있다.
+
+[OpenSSO Application Integrating 시나리오](http://www.oracle.com/technetwork/java/app-integration-142732.html)
+
+#### User Authentication in Applications With Identity Services
+
+![](https://github.com/TheOpenCloudEngine/beluga/blob/dev-ops/docs/images/oauth/opensso_Integrating.jpg)
+
+리소스 접근 제어에 대해서는, FORCS 는 데이터베이스를 Nosql 인 클라우던트를 사용하고, 리소스 스토리지로는 Bluemix Object Storage(Openstack swift와 동일하다) 를 사용할 예정이다. 이 두가지는 모두 URL REST API 호출 방식와 CRUD (GET,POST,PUT,DELETE) 로 이루어져 있다.
+ 
+이는 OpenSSO 의 Policy Agent 가 수행하는 기능 중에서 URL Policy Agent 의 개념을 이해할 필요가 있으며, URL Policy 의 유저 매핑 방식도 OpenSSO 의 ldap 유저 매핑 방식을 벗어나 , 간단한 RDBA 스키마를 구성하여 URL Policy 와 통합인증 유저를 매핑해 주어야 한다.
+
+이 과정에서 통합인증 유저 정보와 유저 매핑 데이터는 우리가 구축할 IAM 센터에서 데이터를 저장하고 있어야 한다. (FORCS 측에서도 이렇게 원하더라.)
+
+또한, 각 통합인증 유저는 테넌트와 유저아이디로 구분이 되어야 하며, URl Policy 에 의해 접근제어를 받는 대상자는 통합인증 유저일 수도 있지만 E-form service provider 를 사용하는 3Th party 어플리케이션이 대상자가 될 수도 있다.
+
+먼저 OpenSSO 의 인증유저와 URL Policy 매핑 방식을 살펴보자.
+
+![](https://github.com/TheOpenCloudEngine/beluga/blob/dev-ops/docs/images/oauth/ldap.png)
+
+다음은 FORCS 요구조건을 수렴한 URL Policy 매핑 방식이다.
+
+![](https://github.com/TheOpenCloudEngine/beluga/blob/dev-ops/docs/images/oauth/relation.png)
+
+OpenSSO 의 유저 identity 구분자는 하나의 토큰으로 처리하지만, 위의 그림에서는 유저 identity 를 처리하는 토큰에 tenant, userkey, clientkey 등의 정보가 포함되어야 한다. OpenSSO 방식을 취한다면 유저의 토큰에서부터 시작하여 그 유저의 tenant, clientkey 등을 역추적해야 하지만 JWT 토큰을 사용한다면 신뢰성있는 (JWT Signature validate) 토큰이 인증센터로 도착한다면 토큰 자체에 들어있는 정보를 그대로 신뢰성 있는 자료로 사용할 수 있다.
+
+
+OpenSSO 를 배제하고 제어가능하고 라이트한 요구조건을 수행할 IAM 센터와 IAM 과 통신할 인증모듈을 제작하는 데 있어서 다른 기술을 살펴볼 수 있다.
+
+ - 통합인증 서버
+
+기본적인 통합인증 서버의 로직은 OAuth 2.0 방식을 추천할 수 있다.
+추가적으로, 사용자 및 3th party Application 의 CRUD REST API 를 제공해야 한다.
+
+ - 리소스 접근 제어
+
+리소스 접근 제어에 관하여서는 위의 그림을 수행하기 위해서 URL Policy 를 CRUD 할 수 있는 REST API 를 제공한다. 또한 통합인증 유저 및 3th party Application 과 Policy 간의 매핑 REST 또한 제공한다.
+
 ## OAuth 1.0a
+
+OAuth 2.0 을 기술하기 앞서 OAuth 1.0 을 살펴보도록 한다.
 
 ### OAuth 1.0a 장점
 
@@ -23,10 +74,6 @@ OAuth 1.0a 인증이 완료가 되면 컨슈머 (예를 들면 트위터 모바�
 3. 사용자가 서비스 프로바이더의 관리 페이지에서 권한 취소 가능
 4. 패스워드 변경 시에도 인증 토큰은 계속 유효함.
 
-자, 그러면 사용자의 스마트폰에 트위터를 인증해 놓은 상태에서, 스마트폰을 분실했을 때, 핸드폰을 습득한 사람이 내 트위터에 접근하지 못하게 하기 위해서 어떻게 해야 할까? 트위터 사이트에서 비밀번호를 바꿔도 트위터 어플리케이션은 계속 사용할 수 있다. 핸드폰을 분실 했다면, 아래와 같이 트위터 관리 페이지에서 어플리케이션 인증을 취소(revoke)하면 된다.
-또한, 같은 원리로 트위터 비밀번호를 바꾸어도 내가 트위터 인증을 해놓은 수많은 어플리케이션들과 트위터 내보내기 설정해 놓은 서비스 들에서 다시 인증할 필요 없이 그대로 사용할 수 있다.
-
-
 ## OAuth 2.0
 
 ### OAuth 2.0 플로우
@@ -39,7 +86,7 @@ OAuth 1.0a 인증이 완료가 되면 컨슈머 (예를 들면 트위터 모바�
 
 ### OAuth 2.0의 버전들
 
-API 서비스를 일찍 시작한 회사들은 기존의 OAuth 1.0a 를 계속 유지하는 경우도 많이 있다. 1.0a와 2.0을 사용하는 유명한 서비스 들은 아래와 같다.
+API 서비스를 일찍 시작한 회사들은 기존의 OAuth 1.0a 를 계속 유지하는 경우도 많이 있다. 1.0a와 2.0을 사용하는 알려진 서비스 들은 아래와 같다.
 
 ![](http://i0.wp.com/earlybird.kr/wp-content/uploads/2013/02/oauth2_provider.png?w=624)
 
@@ -98,6 +145,10 @@ Authorization: Bearer
 
 OAuth 2.0은 써드파티 어플리케이션의 권한을 설정하기 위한 기능이다. scope의 이름이 스펙에 정의되어있지는 않으며 여러 개의 권한을 요청할 때에는 콤마등을 사용해서 로그인 시에 scope를 넘겨주게 된다.
 http://example.com/oauth?….&scope=read_article,update_profile
+
+### FORCS OAuth 2.0 구현
+
+FORCS IAM 에 구축될 OAuth 스펙은 
 
 ## OpenSSO
 
@@ -174,7 +225,6 @@ Deny: Denies access to the resource defined in the Rule.
 Allow: Enables access to the resource defined in the Rule.
 
 Deny: Denies access to the resource defined in the Rule.
-
 
 
 

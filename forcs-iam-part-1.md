@@ -1,4 +1,4 @@
-# OAuth 2.0   Jwt 인증 기반의 IAM 서버 구현 가이드
+# OAuth 2.0   Jwt 인증 기반의 IAM 서버 구현 가이드 -  PART 1
 
 ## 요구사항 정리
 

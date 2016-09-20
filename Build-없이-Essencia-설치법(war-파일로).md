@@ -20,7 +20,7 @@
 아래 링크로 들어가셔서 Tomcat WAS를 다운받습니다.
 
 
-4. [Tomcat](https://tomcat.apache.org/)
+-[Tomcat](https://tomcat.apache.org/)
 
 
 ### DB import

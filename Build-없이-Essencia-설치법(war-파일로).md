@@ -50,13 +50,9 @@ tomcat/bin/startup.bat(리눅스의 경우 tomcat/bin/startup.sh) 을 실행하�
 
 실행이 정상적으로 되면 다음과 같은 로그가 출력됩니다.
 
- ``
- INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler [http-nio-8087]
- INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler [ajp-nio-8009]
- INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 42657 ms
- ``
-
-
+`INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler [http-nio-8087]
+INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler [ajp-nio-8009]
+INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 42657 ms`
 
 
 ### Port Number change
@@ -73,7 +69,4 @@ http://(WAS-LOCAL주소:8087)/essencia-portal 형태입니다.
 
 테스트 용 사용자 계정정보는 다음과 같습니다.
 
- ``
- id: m05214@uengine.org
- pw: test
- ``
+`id: m05214@uengine.org  pw: test`

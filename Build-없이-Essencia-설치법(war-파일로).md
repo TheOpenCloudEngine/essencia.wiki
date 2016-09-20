@@ -23,7 +23,8 @@ essencia-portal.war을 압축을 풀면
 DB 정보 설정하는 부분은 다음과 같습니다.
 
 `codi.jdbc.driverClassName=com.mysql.jdbc.Driver
-codi.jdbc.url=jdbc:mysql://localhost:3309/uengine?useUnicode=true&characterEncoding=UTF8&useOldAliasMetadataBehavior=true
+codi.jdbc.url=jdbc:mysql://localhost:3309/uengine?
+useUnicode=true&characterEncoding=UTF8&useOldAliasMetadataBehavior=true
 codi.jdbc.username=root
 codi.jdbc.password=
 codi.jdbc.validationQuery=SELECT 1`
@@ -50,7 +51,9 @@ tomcat/bin/startup.bat(리눅스의 경우 tomcat/bin/startup.sh) 을 실행하�
 실행이 정상적으로 되면 다음과 같은 로그가 출력됩니다.
 
 `INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler
+
 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler 
+
 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 42657 ms`
 
 

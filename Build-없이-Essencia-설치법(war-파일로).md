@@ -51,9 +51,7 @@ tomcat/bin/startup.bat(리눅스의 경우 tomcat/bin/startup.sh) 을 실행하�
 실행이 정상적으로 되면 다음과 같은 로그가 출력됩니다.
 
 `INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler
-
 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler 
-
 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 42657 ms`
 
 

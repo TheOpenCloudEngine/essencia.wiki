@@ -1,5 +1,5 @@
 
-# [Build 없이 Essencia 설치법](#build-없이-essencia-설치법)
+# [Build 없이 Essencia 설치법]
   * [DB import](#db-import)
   * [Essencia DB configuration](#essencia-db-configuration)
   * [Oce forder configuration](#oce-forder-configuration)
@@ -8,7 +8,6 @@
   * [Connection Infomation](#connection-infomation)
   
 
-## Build 없이 Essencia 설치법
 
 ### DB import
 첨부한 파일 중에 import.sql 파일이 있습니다.
@@ -50,8 +49,8 @@ tomcat/bin/startup.bat(리눅스의 경우 tomcat/bin/startup.sh) 을 실행하�
 
 실행이 정상적으로 되면 다음과 같은 로그가 출력됩니다.
 
-`INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler [http-nio-8087]
-INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler [ajp-nio-8009]
+`INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler
+INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler 
 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 42657 ms`
 
 

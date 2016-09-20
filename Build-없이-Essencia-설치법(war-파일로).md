@@ -22,7 +22,8 @@ essencia-portal.war을 압축을 풀면
 라는 파일을 열어서 DB 정보를 수정해야 합니다.
 
 DB 정보 설정하는 부분은 다음과 같습니다.
-..
+
+...
 codi.jdbc.driverClassName=com.mysql.jdbc.Driver
 codi.jdbc.url=jdbc:mysql://localhost:3309/uengine?useUnicode=true&characterEncoding=UTF8&useOldAliasMetadataBehavior=true
 codi.jdbc.username=root

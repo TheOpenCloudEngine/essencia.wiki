@@ -10,12 +10,18 @@
   
 ### Download
 아래 페이지에 들어가서 다음 항목들을 다운받습니다. 
+
+```
 1. essencia-portal.war
 2. oce.zip
 3. import.sql
+```
 
 아래 링크로 들어가셔서 Tomcat WAS를 다운받습니다.
+
+```
 4. [Tomcat](https://tomcat.apache.org/)
+```
 
 ### DB import
 첨부한 파일 중에 import.sql 파일이 있습니다.

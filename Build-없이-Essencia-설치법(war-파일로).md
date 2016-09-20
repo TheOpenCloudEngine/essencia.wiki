@@ -23,6 +23,7 @@ essencia-portal.war을 압축을 풀면
 
 DB 정보 설정하는 부분은 다음과 같습니다.
 
+
 ``
 codi.jdbc.driverClassName=com.mysql.jdbc.Driver
 codi.jdbc.url=jdbc:mysql://localhost:3309/uengine?useUnicode=true&characterEncoding=UTF8&useOldAliasMetadataBehavior=true
@@ -52,6 +53,7 @@ tomcat/webapps안에 war파일을 넣고
 tomcat/bin/startup.bat(리눅스의 경우 tomcat/bin/startup.sh) 을 실행하면 됩니다.
 
 실행이 정상적으로 되면 다음과 같은 로그가 출력됩니다.
+
 ``
 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler [http-nio-8087]
 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler [ajp-nio-8009]

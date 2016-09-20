@@ -22,11 +22,11 @@ essencia-portal.war을 압축을 풀면
 
 DB 정보 설정하는 부분은 다음과 같습니다.
 
-`codi.jdbc.driverClassName=com.mysql.jdbc.Driver`
-`codi.jdbc.url=jdbc:mysql://localhost:3309/uengine?useUnicode=true&characterEncoding=UTF8&useOldAliasMetadataBehavior=true`
-`codi.jdbc.username=root`
-`codi.jdbc.password=`
-`codi.jdbc.validationQuery=SELECT 1`
+codi.jdbc.driverClassName=com.mysql.jdbc.Driver
+codi.jdbc.url=jdbc:mysql://localhost:3309/uengine?useUnicode=true&characterEncoding=UTF8&useOldAliasMetadataBehavior=true
+codi.jdbc.username=root
+codi.jdbc.password=
+codi.jdbc.validationQuery=SELECT 1
  
 여기서 1) codi.jdbc.url, 2) codi.jdbc.username, 3) codi.jdbc.password
 를 사용하는 Mysql DB 정보에 알맞게 설정합니다.

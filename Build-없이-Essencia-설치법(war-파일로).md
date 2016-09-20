@@ -19,9 +19,9 @@
 
 아래 링크로 들어가셔서 Tomcat WAS를 다운받습니다.
 
-```
+
 4. [Tomcat](https://tomcat.apache.org/)
-```
+
 
 ### DB import
 첨부한 파일 중에 import.sql 파일이 있습니다.

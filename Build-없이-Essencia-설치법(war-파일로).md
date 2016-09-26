@@ -13,7 +13,7 @@
 
 1. [essencia-portal.war](http://gofile.me/2ELcU/2eCUvSSxb)
 2. [oce.zip](http://gofile.me/2ELcU/bimlb4hHB)
-3. [import.sql](http://gofile.me/2ELcU/k3nfuRF2r)
+3. [import.sql](http://gofile.me/2ELcU/L2Wq5kxLs)
 
 아래 링크로 들어가셔서 Tomcat WAS를 다운받습니다.
 

@@ -11,7 +11,7 @@
 ### Download
 아래 페이지에 들어가서 다음 항목들을 다운받습니다. 
 
-1. [essencia-portal.war](http://gofile.me/2ELcU/eAya8ZzzM)
+1. [essencia-portal.war](http://gofile.me/2ELcU/2eCUvSSxb)
 2. [oce.zip](http://gofile.me/2ELcU/bimlb4hHB)
 3. [import.sql](http://gofile.me/2ELcU/k3nfuRF2r)
 

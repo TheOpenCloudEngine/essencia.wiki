@@ -1,5 +1,5 @@
 
-# [Build 없이 Essencia 설치법]
+# [Build 없이 Essencia 설치방법]
   * [Download](#download)
   * [DB import](#db-import)
   * [Essencia DB configuration](#essencia-db-configuration)

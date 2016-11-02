@@ -3,6 +3,7 @@
   * [Download](#download)
   * [DB import](#db-import)
   * [Essencia DB configuration](#essencia-db-configuration)
+  * [Add configuration](#add-configuration)
   * [Oce forder configuration](#oce-forder-configuration)
   * [Tomcat in War](#tomcat-in-war)
   * [Port Number change](#port-number-change)
@@ -47,6 +48,22 @@ codi.jdbc.validationQuery=SELECT 1
 설정을 완료하면 기존의 war파일을 삭제하고 
 essencia-portal 폴더를 war 파일로 압축합니다.
 
+### Add configuration
+
+/essencia-portal/WEB-INF/classes/org/uengine/uengine.properties
+설정 파일에서 아래와 같이 codi.server.url 값을 변경해야 회원가입이 가능합니다
+
+```
+###############         settings for process codi platform      ###############
+processdefinitionfactory.class=org.uengine.codi.CodiProcessDefinitionFactory
+codi.server.url=http://127.0.0.1:9080
+codi.mail.support=help@uengine.org
+```
+ 
+주의점: tomcat 폴더 안의 webapps 폴더 안에 xxx 폴더 아래에 (20160926)essencia-portal.war
+압축해제된 내용이 들어갔다면 codi.server.url값 뒤에 /xxx라는 값을 입력해주어야 합니다.
+이렇게 쓰기 번거롭기 때문에 Root폴더를 만들고 그 안에 war를 압축해제하여 집어 넣으면
+위에 적힌 codi.server.url값 그대로 사용 할 수 있습니다 
 
 ### Oce forder configuration
 Essencia는 DB뿐만 아니라 고유의 file 형태로 Data를 사용합니다.

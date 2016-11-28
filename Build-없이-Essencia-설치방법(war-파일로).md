@@ -97,9 +97,6 @@ tomcat/conf/server.xml에서 8087을 찾아서 원하는 port번호로 변경하
 http://(WAS-LOCAL주소:8087)/essencia-portal 형태입니다.
 예)  http://localhost:8087/essencia-portal
 ​​
-참고로 본 버전은 테스트 용으로 제공되며
-회원가입이 되지 않습니다.
-
 테스트 용 사용자 계정정보는 다음과 같습니다.
 
 ```
